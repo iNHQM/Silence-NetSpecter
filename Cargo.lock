@@ -1,0 +1,6 @@
+# Lockfile for this dependency-free package; Cargo validates it during CI.
+version = 3
+
+[[package]]
+name = "silence-netspecter"
+version = "1.0.0"

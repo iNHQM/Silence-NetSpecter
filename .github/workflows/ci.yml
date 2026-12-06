@@ -1,0 +1,23 @@
+name: Windows x64 build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust stable
+        run: rustup toolchain install stable --profile minimal
+      - name: Test
+        run: cargo +stable test --locked
+      - name: Build
+        run: cargo +stable build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Silence-NetSpecter-windows-x64
+          path: target/release/NetSpecter.exe
+          if-no-files-found: error

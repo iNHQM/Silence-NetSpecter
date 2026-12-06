@@ -1,0 +1,8 @@
+/build/
+/target/
+*.exe
+*.pdb
+*.obj
+*.html
+.env
+.env.*

@@ -1,0 +1,15 @@
+[package]
+name = "silence-netspecter"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Silence"]
+
+[[bin]]
+name = "NetSpecter"
+path = "src/main.rs"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
